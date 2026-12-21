@@ -1,4 +1,15 @@
-# DevOps Capstone Template
+# devops-capstone-project
+
+## Project Overview
+
+This repository contains my IBM DevOps and Software Engineering Professional Certificate capstone project.
+
+The project involves developing, testing, securing, containerizing, and deploying a Customer Accounts RESTful microservice using Python Flask.
+
+Development follows Agile and Scrum practices, including sprint planning, test-driven development, continuous integration, continuous delivery, and deployment to Kubernetes and OpenShift.
+
+- **Project Owner:** Jim Haggerty
+- **GitHub:** JPHaggertyLAS
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Python 3.9](https://img.shields.io/badge/Python-3.9-green.svg)](https://shields.io/)
