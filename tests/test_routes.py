@@ -167,3 +167,14 @@ class TestAccountService(TestCase):
         data = response.get_json()
 
         self.assertEqual(len(data), len(accounts))
+
+    def test_get_account_list_empty(self):
+        """It should return an empty list when no Accounts exist"""
+        response = self.client.get(BASE_URL)
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_200_OK
+        )
+
+        self.assertEqual(response.get_json(), [])
