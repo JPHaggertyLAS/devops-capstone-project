@@ -1,3 +1,11 @@
+---
+name: User Story
+about: Create a user story for the DevOps Capstone Project
+title: ""
+labels: ""
+assignees: ""
+---
+
 **As a** [role]
 
 **I need** [function]
