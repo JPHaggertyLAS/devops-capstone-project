@@ -50,12 +50,11 @@ def create_accounts():
     account.deserialize(request.get_json())
     account.create()
     message = account.serialize()
-    # Uncomment once get_accounts has been implemented
     location_url = url_for("get_accounts", account_id=account.id, _external=True)
-    # location_url = "/"  # Remove once get_accounts has been implemented
     return make_response(
         jsonify(message), status.HTTP_201_CREATED, {"Location": location_url}
     )
+
 
 ######################################################################
 # LIST ALL ACCOUNTS
@@ -64,11 +63,11 @@ def create_accounts():
 def list_accounts():
     """Returns all Accounts"""
     app.logger.info("Request to list Accounts")
-
     accounts = Account.all()
     results = [account.serialize() for account in accounts]
-
     return jsonify(results), status.HTTP_200_OK
+
+
 ######################################################################
 # READ AN ACCOUNT
 ######################################################################
@@ -80,16 +79,14 @@ def get_accounts(account_id):
     This endpoint returns an Account based on its ID.
     """
     app.logger.info("Request to read Account with id: %s", account_id)
-
     account = Account.find(account_id)
-
     if not account:
         abort(
             status.HTTP_404_NOT_FOUND,
             f"Account with id '{account_id}' was not found."
         )
-
     return jsonify(account.serialize()), status.HTTP_200_OK
+
 
 ######################################################################
 # UPDATE AN EXISTING ACCOUNT
@@ -98,22 +95,19 @@ def get_accounts(account_id):
 def update_accounts(account_id):
     """Update an existing Account"""
     app.logger.info("Request to update Account with id: %s", account_id)
-
     check_content_type("application/json")
-
     account = Account.find(account_id)
-
     if not account:
         abort(
             status.HTTP_404_NOT_FOUND,
             f"Account with id '{account_id}' was not found."
         )
-
     account.deserialize(request.get_json())
     account.id = account_id
     account.update()
-
     return jsonify(account.serialize()), status.HTTP_200_OK
+
+
 ######################################################################
 # DELETE AN ACCOUNT
 ######################################################################
@@ -121,18 +115,15 @@ def update_accounts(account_id):
 def delete_accounts(account_id):
     """Delete an Account"""
     app.logger.info("Request to delete Account with id: %s", account_id)
-
     account = Account.find(account_id)
-
     if account:
         account.delete()
-
     return "", status.HTTP_204_NO_CONTENT
+
+
 ######################################################################
 #  U T I L I T Y   F U N C T I O N S
 ######################################################################
-
-
 def check_content_type(media_type):
     """Checks that the media type is correct"""
     content_type = request.headers.get("Content-Type")
