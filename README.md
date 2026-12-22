@@ -1,5 +1,7 @@
 # devops-capstone-project
 
+\![Build Status](https://github.com/JPHaggertyLAS/devops-capstone-project/actions/workflows/ci-build.yaml/badge.svg)
+
 ## Project Overview
 
 This repository contains my IBM DevOps and Software Engineering Professional Certificate capstone project.
